@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Afreen Hussain — Social Work & Public Health Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1e1e2e;
+    --muted: #5a5475;
+    --faint: #9b97b2;
+    --bg: #fdf8f5;
+    --surface: #f5eef8;
+    --accent: #6b3fa0;
+    --accent-light: #f0e8fa;
+    --accent2: #c2603a;
+    --border: #e8dff0;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: linear-gradient(160deg, #f5e6d8 0%, #e8d5f0 45%, #cddff5 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(253,248,245,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-name { font-family: var(--serif); font-size: 1.1rem; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a { font-size: 0.85rem; color: var(--muted); text-decoration: none; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  .hero { max-width: 780px; margin: 0 auto; padding: 6rem 2rem 4rem; }
+  .hero-eyebrow { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 1.2rem; }
+  .hero h1 { font-family: var(--serif); font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: 1.15; color: var(--ink); margin-bottom: 1.5rem; }
+  .hero h1 em { font-style: italic; color: var(--accent2); }
+  .hero-bio { font-size: 1.05rem; color: var(--ink); max-width: 580px; margin-bottom: 2rem; line-height: 1.8; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2.5rem; }
+  .tag { background: var(--accent-light); color: var(--accent); font-size: 0.78rem; font-weight: 500; padding: 4px 12px; border-radius: 20px; letter-spacing: 0.02em; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 10px 22px; border-radius: 6px; font-size: 0.88rem; font-weight: 500; text-decoration: none; transition: all 0.2s; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #4e2d78; }
+  .btn-outline { border: 1px solid var(--border); color: var(--ink); background: rgba(255,255,255,0.5); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .divider { border: none; border-top: 1px solid var(--border); }
+
+  section { max-width: 780px; margin: 0 auto; padding: 4rem 2rem; }
+  .section-label { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 2rem; }
+
+  .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .impact-cell { background: rgba(255,255,255,0.7); padding: 1.5rem 1.25rem; }
+  .impact-num { font-family: var(--serif); font-size: 2.2rem; color: var(--ink); line-height: 1; }
+  .impact-desc { font-size: 0.8rem; color: var(--ink); margin-top: 4px; }
+
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item { display: grid; grid-template-columns: 130px 1fr; gap: 0 2rem; padding: 1.5rem 0; border-bottom: 1px solid var(--border); }
+  .exp-item:first-child { border-top: 1px solid var(--border); }
+  .exp-date { font-size: 0.78rem; color: var(--ink); padding-top: 3px; line-height: 1.5; }
+  .exp-role { font-weight: 600; font-size: 0.95rem; color: var(--ink); }
+  .exp-org { font-size: 0.88rem; color: var(--accent); margin-bottom: 6px; }
+  .exp-bullets { list-style: none; padding: 0; }
+  .exp-bullets li { font-size: 0.88rem; color: var(--ink); padding: 2px 0 2px 14px; position: relative; }
+  .exp-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .skill-chip { background: rgba(255,255,255,0.6); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 0.83rem; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+  .skill-chip::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+  .edu-list { display: flex; flex-direction: column; gap: 1rem; }
+  .edu-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  .edu-deg { font-weight: 600; font-size: 0.92rem; color: var(--ink); }
+  .edu-uni { font-size: 0.85rem; color: var(--ink); }
+  .edu-year { font-size: 0.8rem; color: var(--accent); white-space: nowrap; font-weight: 600; }
+
+  .cert-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .cert-item { background: rgba(255,255,255,0.6); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-size: 0.83rem; color: var(--ink); border-left: 3px solid var(--accent); }
+
+  .lang-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  .lang-item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 16px; background: rgba(255,255,255,0.6); border-radius: 8px; border: 1px solid var(--border); min-width: 90px; }
+  .lang-name { font-size: 0.88rem; font-weight: 500; color: var(--ink); }
+  .lang-level { font-size: 0.72rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+
+  .contact-box { background: var(--ink); border-radius: 12px; padding: 3rem 2rem; text-align: center; }
+  .contact-box h2 { font-family: var(--serif); font-size: 2rem; color: #fff; margin-bottom: 0.8rem; }
+  .contact-box p { color: #c8c4e0; margin-bottom: 2rem; font-size: 0.95rem; }
+  .contact-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .contact-link { background: rgba(255,255,255,0.1); color: #fff; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.88rem; border: 1px solid rgba(255,255,255,0.2); transition: background 0.2s; }
+  .contact-link:hover { background: rgba(255,255,255,0.2); }
+
+  footer { text-align: center; padding: 2rem; font-size: 0.8rem; color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .exp-item { grid-template-columns: 1fr; gap: 4px; }
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1rem; }
+    section { padding: 3rem 1.2rem; }
+    .hero { padding: 4rem 1.2rem 3rem; }
+  }
+
+
+
+
+  /* Internship: slide in from right */
+  .slide-right { opacity: 0; transform: translateX(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .slide-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* Community: blur fade in */
+  .blur-in { opacity: 0; filter: blur(6px); transform: translateY(10px); transition: opacity 0.7s ease, filter 0.7s ease, transform 0.7s ease; }
+  .blur-in.visible { opacity: 1; filter: blur(0); transform: translateY(0); }
+  .blur-in:nth-child(2) { transition-delay: 0.15s; }
+  .blur-in:nth-child(3) { transition-delay: 0.3s; }
+
+  /* Experience: slide in from left */
+  .slide-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .slide-left.visible { opacity: 1; transform: translateX(0); }
+
+  /* Languages: scale up from slightly smaller */
+  .scale-in { opacity: 0; transform: scale(0.88); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .scale-in.visible { opacity: 1; transform: scale(1); }
+
+  /* Fade-in on scroll */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* Staggered children */
+  .fade-in:nth-child(2) { transition-delay: 0.1s; }
+  .fade-in:nth-child(3) { transition-delay: 0.2s; }
+  .fade-in:nth-child(4) { transition-delay: 0.3s; }
+  .fade-in:nth-child(5) { transition-delay: 0.4s; }
+  .fade-in:nth-child(6) { transition-delay: 0.5s; }
+
+
+  /* Internship: slide in from right */
+  .slide-right { opacity: 0; transform: translateX(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .slide-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* Community: blur fade in */
+  .blur-in { opacity: 0; filter: blur(6px); transform: translateY(10px); transition: opacity 0.7s ease, filter 0.7s ease, transform 0.7s ease; }
+  .blur-in.visible { opacity: 1; filter: blur(0); transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-name" href="#">Afreen Hussain</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <p class="hero-eyebrow">Social Work &amp; Rural Development Professional | Community Empowerment | HIV/AIDS Programming | CSR &amp; Grant Fundraising</p>
+  <h1>Driving <em>community change</em> across India's development sector</h1>
+  <p class="hero-bio">Results-driven professional with hands-on experience in HIV/AIDS programming, community mobilization, grant fundraising, and psychosocial support for marginalized populations. Based in Guwahati, Assam.</p>
+  <div class="hero-tags">
+    <span class="tag">Program Management</span>
+    <span class="tag">HIV/AIDS Programming</span>
+    <span class="tag">Monitoring &amp; Evaluation</span>
+    <span class="tag">Grant &amp; Proposal Writing</span>
+    <span class="tag">Community Mobilization</span>
+    <span class="tag">CSR &amp; Donor Reporting</span>
+  </div>
+  <div class="hero-cta">
+    <a href="#contact" class="btn btn-primary">Get in touch</a>
+    <a href="#experience" class="btn btn-outline">View my work</a>
+  </div>
+</div>
+
+<hr class="divider">
+
+<section>
+  <p class="section-label">Impact at a glance</p>
+  <div class="impact-grid">
+    <div class="impact-cell"><div class="impact-num">341</div><div class="impact-desc">Structured interviews for HIV stigma research</div></div>
+    <div class="impact-cell"><div class="impact-num">5+</div><div class="impact-desc">Years across NGO, public health &amp; development</div></div>
+    <div class="impact-cell"><div class="impact-num">7</div><div class="impact-desc">Multilingual Language Proficiency</div></div>
+    <div class="impact-cell"><div class="impact-num">MSW</div><div class="impact-desc">MSW, Tezpur University + BSW, USTM</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="experience">
+  <p class="section-label">Professional Experience</p>
+  <div class="exp-list">
+
+    <div class="exp-item slide-left">
+      <div class="exp-date">Jan 2026 – Present</div>
+      <div>
+        <div class="exp-role">Program Officer (Livelihood &amp; Business Expansion)</div>
+        <div class="exp-org">Sewa Samaj Vikas Sanstha, Bansarola</div>
+        <ul class="exp-bullets">
+          <li>Coordinate field operations and supervise staff to ensure effective program implementation and service delivery.</li>
+          <li>Provide livelihood support to women beneficiaries and facilitate linkages with vocational training and skill development institutions.</li>
+          <li>Develop grant proposals, CSR funding applications, and donor engagement documents to support resource mobilization.</li>
+          <li>Lead Human Resource policy development and implementation to strengthen organizational governance and compliance.</li>
+          <li>Monitor program progress, stakeholder engagement, and reporting activities.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item slide-left">
+      <div class="exp-date">Mar – Sep 2025</div>
+      <div>
+        <div class="exp-role">Academic Mentor</div>
+        <div class="exp-org">Bharti Airtel Foundation</div>
+        <ul class="exp-bullets">
+          <li>Supported school principals and academic leaders in curriculum planning and instructional delivery.</li>
+          <li>Provided subject-specific mentoring, technical assistance, and capacity-building support to teachers.</li>
+          <li>Strengthened academic processes and supported school improvement initiatives.</li>
+          <li>Facilitated implementation of quality education interventions to improve teaching and learning outcomes.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item slide-left">
+      <div class="exp-date">Dec 2024 – Feb 2025</div>
+      <div>
+        <div class="exp-role">Field Investigator – HIV Stigma Study</div>
+        <div class="exp-org">Tezpur University (ASACS Project)</div>
+        <ul class="exp-bullets">
+          <li>Conducted 341 structured interviews with PLHIVs, FSWs, IDUs/FIDUs, and transgender individuals across Kamrup Metro district.</li>
+          <li>Ensured adherence to informed consent procedures, research ethics, and confidentiality protocols.</li>
+          <li>Supported data collection activities for HIV stigma and discrimination research.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item slide-left">
+      <div class="exp-date">Oct – Nov 2024</div>
+      <div>
+        <div class="exp-role">Virtual Navigator – GFATM Project</div>
+        <div class="exp-org">YRGCARE</div>
+        <ul class="exp-bullets">
+          <li>Delivered virtual HIV outreach, client engagement, and case navigation services through digital platforms.</li>
+          <li>Facilitated access to HIV prevention, testing, treatment, and support services for key populations.</li>
+          <li>Integrated NACO-supported services into virtual care pathways to improve service accessibility.</li>
+          <li>Maintained client records, referrals, follow-ups, and service documentation.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item slide-left">
+      <div class="exp-date">Sep – Oct 2022</div>
+      <div>
+        <div class="exp-role">Outreach Worker – GFATM Project</div>
+        <div class="exp-org">YRGCARE</div>
+        <ul class="exp-bullets">
+          <li>Mobilized and engaged transgender communities to increase participation in HIV prevention and healthcare services.</li>
+          <li>Coordinated day-to-day activities of the One Stop Centre (OSC) under the GFATM project.</li>
+          <li>Facilitated referrals, follow-up services, and linkages to healthcare and social support systems.</li>
+          <li>Increased clinic utilization through community outreach, awareness activities, and beneficiary engagement.</li>
+          <li>Supported HIV testing, health screening camps, and community health initiatives in collaboration with healthcare providers.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+<hr class="divider">
+
+<section id="internships">
+  <p class="section-label">Internship Experience</p>
+  <div class="exp-list">
+
+    <div class="exp-item slide-right">
+      <div class="exp-date">Mar – Apr 2024</div>
+      <div>
+        <div class="exp-role">Documentation Intern</div>
+        <div class="exp-org">Central Adoption Resource Authority (CARA), Ministry of Women &amp; Child Development, India</div>
+        <ul class="exp-bullets">
+          <li>Managed adoption case documentation in compliance with CARA guidelines and child protection standards.</li>
+          <li>Processed and verified documentation for multiple child adoption categories.</li>
+          <li>Reviewed Post-Adoption Follow-up Reports to ensure accuracy and regulatory compliance.</li>
+          <li>Supported case records management under the supervision of the Deputy Director (IT &amp; CARINGS).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item slide-right">
+      <div class="exp-date">Aug – Dec 2023</div>
+      <div>
+        <div class="exp-role">Medical Social Work Intern</div>
+        <div class="exp-org">Tezpur Medical College &amp; Hospital, Assam</div>
+        <ul class="exp-bullets">
+          <li>Conducted community assessments, field visits, and psychosocial evaluations through Health &amp; Wellness Centres.</li>
+          <li>Assisted the Department of Community Medicine in community outreach and public health initiatives.</li>
+          <li>Maintained case records, field reports, and project documentation.</li>
+          <li>Supported implementation of community-based health promotion and awareness programs.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item slide-right">
+      <div class="exp-date">Jul – Aug 2023</div>
+      <div>
+        <div class="exp-role">Community Outreach Intern</div>
+        <div class="exp-org">Rural Multimedia Publicity &amp; Promotion (RMPP), Guwahati</div>
+        <ul class="exp-bullets">
+          <li>Coordinated community outreach and HIV prevention interventions for MSM and transgender populations.</li>
+          <li>Facilitated beneficiary engagement, awareness activities, and community mobilization.</li>
+          <li>Supported field-based data collection, documentation, and reporting.</li>
+          <li>Collaborated with stakeholders to improve access to health and support services.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item slide-right">
+      <div class="exp-date">May – Jun 2022</div>
+      <div>
+        <div class="exp-role">Women Development Intern</div>
+        <div class="exp-org">LokPanchayat, Maharashtra</div>
+        <ul class="exp-bullets">
+          <li>Supported implementation of women's empowerment and community development projects under Project Bahina.</li>
+          <li>Assisted in beneficiary documentation and child sponsorship initiatives supported by ActionAid.</li>
+          <li>Maintained project records, reports, and stakeholder coordination activities.</li>
+          <li>Collaborated with social workers and community stakeholders across Sangamner and Akole.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item slide-right">
+      <div class="exp-date">Dec 2021 – Apr 2022</div>
+      <div>
+        <div class="exp-role">Community Outreach &amp; Documentation Intern</div>
+        <div class="exp-org">Rural Multimedia Publicity &amp; Promotion (RMPP), Guwahati</div>
+        <ul class="exp-bullets">
+          <li>Managed project documentation, records, and reporting activities.</li>
+          <li>Conducted community outreach and engagement with MSM and transgender populations.</li>
+          <li>Supported awareness campaigns, beneficiary follow-up, and service linkage activities.</li>
+          <li>Assisted in data collection, documentation, and project coordination.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item slide-right">
+      <div class="exp-date">Nov 2020 – Dec 2021</div>
+      <div>
+        <div class="exp-role">Research &amp; Documentation Intern</div>
+        <div class="exp-org">Darpan, Assam</div>
+        <ul class="exp-bullets">
+          <li>Conducted research, data collection, and documentation for projects under the Directorate of Welfare of Plain Tribes &amp; Backward Classes, Government of Assam.</li>
+          <li>Verified beneficiary records and supporting documentation across Boko and Sonapur, Assam.</li>
+          <li>Coordinated cultural, sports, and community engagement workshops across multiple districts.</li>
+          <li>Collaborated with indigenous communities and stakeholders to support project implementation.</li>
+          <li>Prepared reports, maintained project records, and supported monitoring and evaluation activities.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+<hr class="divider">
+
+<section id="community">
+  <p class="section-label">Community Engagement &amp; Volunteering</p>
+  <div class="exp-list">
+
+    <div class="exp-item blur-in">
+      <div class="exp-date">Nov 2022 – Jun 2023</div>
+      <div>
+        <div class="exp-role">Student Social Worker (Field Work)</div>
+        <div class="exp-org">Open Community, Napam (Tezpur), India</div>
+        <ul class="exp-bullets">
+          <li>Organized community awareness programs on Child Safety, Menstrual Health, Maternal Health &amp; Nutrition, Women's Health, and Stress Management for school students and tribal communities.</li>
+          <li>Conducted case management and referral services, linking a child with special needs to an appropriate educational institution.</li>
+          <li>Designed group work interventions for adolescents (ages 6–20) on life skills, peer support, anti-bullying, career guidance, and menstrual health.</li>
+          <li>Led recreational and educational group activities to promote social inclusion, teamwork, and positive behavioral development.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item blur-in">
+      <div class="exp-date">Aug 2019 – Jul 2020</div>
+      <div>
+        <div class="exp-role">Student Social Worker (Field Work)</div>
+        <div class="exp-org">Open Community, Matchokgre, Meghalaya, India</div>
+        <ul class="exp-bullets">
+          <li>Conducted community profiling and socio-economic assessments to identify livelihood sources and eligibility for government welfare schemes.</li>
+          <li>Facilitated awareness initiatives on government schemes, enabling community members to access social protection benefits.</li>
+          <li>Identified individuals lacking healthcare access and provided guidance on health insurance enrollment.</li>
+          <li>Planned school engagement activities to improve attendance and foster a positive learning environment.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item blur-in">
+      <div class="exp-date">Jun 2022 – Mar 2024</div>
+      <div>
+        <div class="exp-role">Volunteer</div>
+        <div class="exp-org">Indian Red Cross Society, Sonitpur, India</div>
+        <ul class="exp-bullets">
+          <li>Supported disaster relief and rehabilitation, assisting in community outreach, resource distribution, and beneficiary support.</li>
+          <li>Coordinated blood donation drives, facilitating donor engagement and community participation.</li>
+          <li>Assisted in public health awareness campaigns on preventive healthcare and community well-being.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="skills">
+  <p class="section-label">Core competencies</p>
+  <div class="skills-grid">
+    <div class="skill-chip fade-in">Program &amp; Project Management</div>
+    <div class="skill-chip fade-in">Monitoring &amp; Evaluation</div>
+    <div class="skill-chip fade-in">Grant &amp; Proposal Writing</div>
+    <div class="skill-chip fade-in">CSR &amp; Donor Reporting</div>
+    <div class="skill-chip fade-in">Community Mobilization</div>
+    <div class="skill-chip fade-in">Stakeholder Coordination</div>
+    <div class="skill-chip fade-in">Field Research &amp; Data Collection</div>
+    <div class="skill-chip fade-in">Case Management</div>
+    <div class="skill-chip fade-in">HIV/AIDS Programming</div>
+    <div class="skill-chip fade-in">Psychosocial Support</div>
+    <div class="skill-chip fade-in">Capacity Building &amp; Training</div>
+    <div class="skill-chip fade-in">MS Office Suite</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="education">
+  <p class="section-label">Education</p>
+  <div class="edu-list">
+    <div class="edu-item">
+      <div><div class="edu-deg">Master of Social Work (MSW)</div><div class="edu-uni">Tezpur University, India</div></div>
+      <div class="edu-year">2024</div>
+    </div>
+    <hr class="divider">
+    <div class="edu-item">
+      <div><div class="edu-deg">Bachelor of Social Work (BSW)</div><div class="edu-uni">University of Science &amp; Technology Meghalaya, India</div></div>
+      <div class="edu-year">2022</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section>
+  <p class="section-label">Certifications</p>
+  <div class="cert-list">
+    <div class="cert-item fade-in">AI Fluency for Non-Profits — Anthropic <span style="display:block;font-size:0.75rem;color:var(--accent);margin-top:3px;">Issued Jun 2026</span></div>
+    <div class="cert-item fade-in">AI Fluency: Framework &amp; Foundations — Anthropic <span style="display:block;font-size:0.75rem;color:var(--accent);margin-top:3px;">Issued Jun 2026</span></div>
+    <div class="cert-item fade-in">Claude 101 — Anthropic <span style="display:block;font-size:0.75rem;color:var(--accent);margin-top:3px;">Issued Jun 2026</span></div>
+    <div class="cert-item fade-in">Suicide Prevention — LGBRIMH <span style="display:block;font-size:0.75rem;color:var(--accent);margin-top:3px;">Issued Aug 2024 · ID DM01B00003</span></div>
+    <div class="cert-item fade-in">Psychosocial Support in Disaster Management — LGBRIMH <span style="display:block;font-size:0.75rem;color:var(--accent);margin-top:3px;">Issued Aug 2024 · ID DB01B00003</span></div>
+    <div class="cert-item fade-in">Manage Successful Field Research — The World Bank Group <span style="display:block;font-size:0.75rem;color:var(--accent);margin-top:3px;">Issued Jun 2024</span></div>
+    <div class="cert-item fade-in">Practitioner-Level Counselling Psychology — The Academy of Modern Applied Psychology (Udemy) <span style="display:block;font-size:0.75rem;color:var(--accent);margin-top:3px;">Issued Sep 2022</span></div>
+    <div class="cert-item fade-in">Principles &amp; Practice of Social Work in Mental Health Rehabilitation — NIMHANS <span style="display:block;font-size:0.75rem;color:var(--accent);margin-top:3px;">Issued May 2023</span></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section>
+  <p class="section-label">Languages</p>
+  <div class="lang-grid">
+    <div class="lang-item scale-in"><span class="lang-name">Assamese</span><span class="lang-level">Native</span></div>
+    <div class="lang-item scale-in"><span class="lang-name">Hindi</span><span class="lang-level">Fluent</span></div>
+    <div class="lang-item scale-in"><span class="lang-name">English</span><span class="lang-level">Fluent</span></div>
+    <div class="lang-item scale-in"><span class="lang-name">Bengali</span><span class="lang-level">Advanced</span></div>
+    <div class="lang-item scale-in"><span class="lang-name">Marathi</span><span class="lang-level">Intermediate</span></div>
+    <div class="lang-item scale-in"><span class="lang-name">Sanskrit</span><span class="lang-level">Intermediate</span></div>
+    <div class="lang-item scale-in"><span class="lang-name">Arabic</span><span class="lang-level">Beginner</span></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="contact">
+  <div class="contact-box">
+    <h2>Let's work together</h2>
+    <p>Open to NGO, INGO, CSR, and public health opportunities across India, UAE &amp; GCC region.</p>
+    <div class="contact-links">
+      <a href="mailto:afreennarifhussain5401@gmail.com" class="contact-link">afreennarifhussain5401@gmail.com</a>
+      <a href="https://www.linkedin.com/in/afreen-hussain-social-worker" target="_blank" class="contact-link">LinkedIn Profile</a>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; 2026 Afreen Hussain · Guwahati, Assam, India</footer>
+
+
+<script>
+  // Scroll-driven background gradient: purple -> peach
+  window.addEventListener('scroll', () => {
+    const max = document.body.scrollHeight - window.innerHeight;
+    const pct = Math.min(window.scrollY / max, 1);
+    // 0% = purple-tinted, 100% = peach-tinted
+    const r1 = Math.round(245 + (255-245)*pct);
+    const g1 = Math.round(230 - (230-220)*pct);
+    const b1 = Math.round(216 + (216-200)*pct);
+    const r2 = Math.round(232 + (245-232)*pct);
+    const g2 = Math.round(213 + (230-213)*pct);
+    const b2 = Math.round(240 - (240-200)*pct);
+    document.body.style.background = `linear-gradient(160deg, rgb(${r1},${g1},${b1}) 0%, rgb(${r2},${g2},${b2}) 45%, #cddff5 100%)`;
+  });
+
+  // Fade-in observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+      else { e.target.classList.remove('visible'); }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-in, .slide-left, .scale-in, .blur-in, .slide-right').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
